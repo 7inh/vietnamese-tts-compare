@@ -29,35 +29,34 @@
 <body>
 <main>
   <h1>So sánh giọng TTS tiếng Việt</h1>
-  <p class="lead">Cùng một đoạn văn, nhiều model. WER đo bằng Whisper large-v3-turbo (thấp = đọc đúng hơn; sàn ~11% do tên Hán Việt). <a href="https://github.com/7inh/vietnamese-tts-compare">Mã nguồn &amp; chi tiết</a></p>
+  <p class="lead">Cùng một đoạn văn, nhiều model. Đoạn văn có tiếng Anh, số, ký hiệu, email và câu trúc trắc. WER đo bằng Whisper large-v3-turbo (thấp = đọc đúng hơn; sàn ~15% do Whisper cũng nghe sai tiếng Anh/ký hiệu). <a href="https://github.com/7inh/vietnamese-tts-compare">Mã nguồn &amp; chi tiết</a></p>
   <label class="sync"><input type="checkbox" id="sync" checked> Khi chuyển mẫu, phát tiếp từ cùng thời điểm (dễ so sánh cùng một câu)</label>
   <div id="list"></div>
   <details><summary>Văn bản gốc</summary><pre id="text">Đang tải…</pre></details>
 </main>
 <script>
 const S = [
-  ['f5-vivoice','F5-TTS Vietnamese (ViVoice)','Nữ, clone giọng · CC-BY-NC',10.8],
-  ['zerotts-maichi','ZeroTTS — Mai Chi','Giọng preset · MIT',12.8],
-  ['vieneu-nu-calm','VieNeu-TTS 0.3B','Nữ, clone giọng · Apache-2.0 · chạy CPU',13.2],
-  ['zerotts-kimoanh','ZeroTTS — Kim Oanh','Giọng preset · MIT',13.2],
-  ['edge-hoaimy','Microsoft Edge TTS — HoaiMy','Dịch vụ online',13.5],
-  ['vieneu3-clone-nucalm','VieNeu-TTS v3 Turbo','Nữ, clone giọng · Apache-2.0 · 48 kHz',null],
-  ['vieneu3-quynhanh','VieNeu-TTS v3 Turbo — Quỳnh Anh','Giọng preset · Apache-2.0',null],
-  ['vieneu3-thienminh','VieNeu-TTS v3 Turbo — Thiên Minh','Giọng preset · Apache-2.0',null],
-  ['gtts-vi','Google Translate TTS (gTTS)','Dịch vụ online',null],
-  ['piper-vais1000','Piper — vais1000 (medium)','Giọng preset · ONNX, rất nhanh',null],
-  ['piper-25hours-single','Piper — 25hours_single (low)','Giọng preset · ONNX',null],
-  ['piper-vivos','Piper — vivos (x_low)','Giọng preset · ONNX',null],
-  ['mms-tts-vie','Meta MMS-TTS (vie)','Giọng preset · CC-BY-NC · không đọc chữ số',null],
-  ['f5-zalopay','F5-TTS zalopay/vietnamese-tts','Nữ, clone giọng · sai dấu nhiều',31],
-  ['f5-zalopay-lower','F5-TTS zalopay (input viết thường)','Nữ, clone giọng',37],
+  ['edge-namminh','Microsoft Edge TTS — NamMinh','Giọng nam · dịch vụ online',17.5],
+  ['zerotts-kimoanh','ZeroTTS — Kim Oanh','Giọng preset · MIT',18.6],
+  ['vieneu3-quynhanh','VieNeu-TTS v3 Turbo — Quỳnh Anh','Giọng preset · Apache-2.0 · 48 kHz',19.2],
+  ['vieneu3-thienminh','VieNeu-TTS v3 Turbo — Thiện Minh','Giọng nam preset · Apache-2.0 · 48 kHz',20.0],
+  ['f5-vivoice','F5-TTS Vietnamese (ViVoice)','Nữ, clone giọng · CC-BY-NC',21.6],
+  ['edge-hoaimy','Microsoft Edge TTS — HoaiMy','Dịch vụ online',22.2],
+  ['vieneu3-clone-nucalm','VieNeu-TTS v3 Turbo','Nữ, clone giọng · Apache-2.0 · 48 kHz',22.2],
+  ['gtts-vi','Google Translate TTS (gTTS)','Dịch vụ online',23.0],
+  ['zerotts-maichi','ZeroTTS — Mai Chi','Giọng preset · MIT',23.6],
+  ['f5-zalopay','F5-TTS zalopay/vietnamese-tts','Nữ, clone giọng · sai dấu nhiều',37.5],
+  ['piper-vais1000','Piper — vais1000 (medium)','Giọng preset · ONNX, rất nhanh',37.5],
+  ['mms-tts-vie','Meta MMS-TTS (vie)','Giọng preset · CC-BY-NC · không đọc chữ số',64.1],
+  ['piper-25hours-single','Piper — 25hours_single (low)','Giọng preset · ONNX',66.0],
+  ['piper-vivos','Piper — vivos (x_low)','Giọng preset · ONNX',67.1],
 ];
 const list = document.getElementById('list'), sync = document.getElementById('sync');
 let last = 0, current = null;
 for (const [id, name, meta, wer] of S) {
   const c = document.createElement('div'); c.className = 'card';
   c.innerHTML = `<div class="head"><span class="name">${name}</span>
-    <span class="meta">WER <span class="wer${wer > 20 ? ' bad' : ''}">${wer == null ? '–' : wer + '%'}</span></span></div>
+    <span class="meta">WER <span class="wer${wer > 30 ? ' bad' : ''}">${wer == null ? '–' : wer + '%'}</span></span></div>
     <div class="meta">${meta} · <code>${id}.mp3</code></div>
     <audio controls preload="metadata" src="audio/${id}.mp3"></audio>`;
   const a = c.querySelector('audio');

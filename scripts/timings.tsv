@@ -1,0 +1,11 @@
+piper-vais1000	audio=87.2s	gen=10.5s	rtf=0.12	sr=22050
+piper-25hours-single	audio=115.0s	gen=10.2s	rtf=0.09	sr=16000
+piper-vivos	audio=124.4s	gen=9.1s	rtf=0.07	sr=16000
+mms-tts-vie	audio=94.5s	gen=2.8s	rtf=0.03	sr=16000
+vieneu3-clone-nucalm	audio=112.6s	gen=71.9s	rtf=0.64	sr=48000
+vieneu3-quynhanh	audio=107.7s	gen=22.6s	rtf=0.21	sr=48000
+f5-vivoice	audio=107.9s	gen=300.4s	rtf=2.78	sr=24000
+zerotts-maichi	audio=96.9s	gen=965.4s	rtf=9.96	sr=48000
+f5-zalopay	audio=107.9s	gen=280.3s	rtf=2.60	sr=24000
+vieneu3-thienminh	audio=98.0s	gen=30.4s	rtf=0.31	sr=48000
+zerotts-kimoanh	audio=109.5s	gen=954.0s	rtf=8.71	sr=48000

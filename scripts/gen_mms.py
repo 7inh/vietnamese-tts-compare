@@ -1,7 +1,7 @@
 # Meta MMS-TTS (facebook/mms-tts-vie), VITS, CC-BY-NC.
 import sys, re, torch
 from transformers import VitsModel, AutoTokenizer
-sys.path.insert(0, '/content/job/colab'); from common import render
+sys.path.insert(0, '/content/job2/gen'); from common import render
 
 tok = AutoTokenizer.from_pretrained('facebook/mms-tts-vie')
 model = VitsModel.from_pretrained('facebook/mms-tts-vie').cuda()

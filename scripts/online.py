@@ -15,18 +15,21 @@ def build(name, gen):
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',f'{d}/l.txt','-b:a','128k',f'out/{name}.mp3'],check=True)
     print('done', name)
 os.makedirs('out', exist_ok=True)
-if not os.path.exists('out/gtts-vi.mp3'): build('gtts-vi', lambda p, f: gTTS(p, lang='vi').save(f))
+build('gtts-vi', lambda p, f: gTTS(p, lang='vi').save(f))
 import time
+VOICE='vi-VN-NamMinhNeural'
 def edge(p, f):
     for k in range(6):
-        try: return asyncio.run(edge_tts.Communicate(p if k < 3 else p.strip('“”"'), 'vi-VN-NamMinhNeural').save(f))
+        try: return asyncio.run(edge_tts.Communicate(p if k < 3 else p.strip('“”"'), VOICE).save(f))
         except Exception as e: print('retry', k, repr(p[:30]), e.__class__.__name__); time.sleep(3)
     # service refuses this text: try clause by clause, replace refused clauses with silence
     import re
     subs = []
     for j, c in enumerate(x for x in re.split(r'(?<=,)\s*', p) if x):
         g = f'{f}.{j}.mp3'
-        try: asyncio.run(edge_tts.Communicate(c, 'vi-VN-NamMinhNeural').save(g)); subs.append(g)
+        try: asyncio.run(edge_tts.Communicate(c, VOICE).save(g)); subs.append(g)
         except Exception: print('REFUSED:', c)
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i','concat:' + '|'.join(subs),'-c','copy',f],check=True)
 build('edge-namminh', edge)
+VOICE='vi-VN-HoaiMyNeural'
+build('edge-hoaimy', edge)

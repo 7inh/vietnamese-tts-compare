@@ -3,7 +3,7 @@ import sys, io, wave
 import numpy as np
 from huggingface_hub import hf_hub_download
 from piper import PiperVoice
-sys.path.insert(0, '/content/job/colab'); from common import render
+sys.path.insert(0, '/content/job2/gen'); from common import render
 
 for voice, q in [('vais1000', 'medium'), ('25hours_single', 'low'), ('vivos', 'x_low')]:
     base = f'vi/vi_VN/{voice}/{q}/vi_VN-{voice}-{q}.onnx'

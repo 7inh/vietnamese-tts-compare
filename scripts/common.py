@@ -2,7 +2,7 @@
 import os, subprocess, time
 import numpy as np, soundfile as sf
 
-JOB = '/content/job'
+JOB = '/content/job2'
 PARAS = [l.strip() for l in open(f'{JOB}/test.txt', encoding='utf-8') if l.strip()]
 REF_WAV = f'{JOB}/nu-calm.wav'
 REF_TXT = open(f'{JOB}/nu-calm.txt', encoding='utf-8').read().strip()
