@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So sánh giọng TTS tiếng Việt</title>
+<style>
+  :root { --bg:#faf9f6; --fg:#1f1f1f; --muted:#6b6b6b; --card:#fff; --line:#e4e1da; --acc:#2f6f4f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#ececea; --muted:#9a9a96; --card:#1f1f1d; --line:#33322f; --acc:#7cc39b; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 20px; }
+  label.sync { display:flex; gap:8px; align-items:center; font-size:.92rem; color:var(--muted); margin-bottom:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
+  .card.playing { border-color:var(--acc); }
+  .head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:baseline; }
+  .name { font-weight:600; }
+  .meta { font-size:.85rem; color:var(--muted); }
+  .wer { font-variant-numeric:tabular-nums; font-weight:600; color:var(--acc); }
+  .wer.bad { color:#b5523b; }
+  audio { width:100%; margin-top:10px; }
+  details { margin-top:24px; }
+  pre { white-space:pre-wrap; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; font:inherit; }
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <h1>So sánh giọng TTS tiếng Việt</h1>
+  <p class="lead">Cùng một đoạn văn, nhiều model. WER đo bằng Whisper large-v3-turbo (thấp = đọc đúng hơn; sàn ~11% do tên Hán Việt). <a href="https://github.com/7inh/vietnamese-tts-compare">Mã nguồn &amp; chi tiết</a></p>
+  <label class="sync"><input type="checkbox" id="sync" checked> Khi chuyển mẫu, phát tiếp từ cùng thời điểm (dễ so sánh cùng một câu)</label>
+  <div id="list"></div>
+  <details><summary>Văn bản gốc</summary><pre id="text">Đang tải…</pre></details>
+</main>
+<script>
+const S = [
+  ['f5-vivoice','F5-TTS Vietnamese (ViVoice)','Nữ, clone giọng · CC-BY-NC',10.8],
+  ['zerotts-maichi','ZeroTTS — Mai Chi','Giọng preset · MIT',12.8],
+  ['vieneu-nu-calm','VieNeu-TTS 0.3B','Nữ, clone giọng · Apache-2.0 · chạy CPU',13.2],
+  ['zerotts-kimoanh','ZeroTTS — Kim Oanh','Giọng preset · MIT',13.2],
+  ['edge-hoaimy','Microsoft Edge TTS — HoaiMy','Dịch vụ online',13.5],
+  ['vieneu3-clone-nucalm','VieNeu-TTS v3 Turbo','Nữ, clone giọng · Apache-2.0 · 48 kHz',null],
+  ['vieneu3-quynhanh','VieNeu-TTS v3 Turbo — Quỳnh Anh','Giọng preset · Apache-2.0',null],
+  ['vieneu3-thienminh','VieNeu-TTS v3 Turbo — Thiên Minh','Giọng preset · Apache-2.0',null],
+  ['f5-zalopay','F5-TTS zalopay/vietnamese-tts','Nữ, clone giọng · sai dấu nhiều',31],
+  ['f5-zalopay-lower','F5-TTS zalopay (input viết thường)','Nữ, clone giọng',37],
+];
+const list = document.getElementById('list'), sync = document.getElementById('sync');
+let last = 0, current = null;
+for (const [id, name, meta, wer] of S) {
+  const c = document.createElement('div'); c.className = 'card';
+  c.innerHTML = `<div class="head"><span class="name">${name}</span>
+    <span class="meta">WER <span class="wer${wer > 20 ? ' bad' : ''}">${wer == null ? '–' : wer + '%'}</span></span></div>
+    <div class="meta">${meta} · <code>${id}.mp3</code></div>
+    <audio controls preload="metadata" src="audio/${id}.mp3"></audio>`;
+  const a = c.querySelector('audio');
+  a.addEventListener('play', () => {
+    if (current && current !== a) { last = current.currentTime; current.pause(); if (sync.checked) a.currentTime = Math.min(last, a.duration || last); }
+    current = a; document.querySelectorAll('.card').forEach(x => x.classList.toggle('playing', x === c));
+  });
+  list.appendChild(c);
+}
+fetch('https://raw.githubusercontent.com/7inh/vietnamese-tts-compare/main/test.txt')
+  .then(r => r.text()).then(t => document.getElementById('text').textContent = t)
+  .catch(() => document.getElementById('text').textContent = 'Xem test.txt trong repo.');
+</script>
+</body>
+</html>
